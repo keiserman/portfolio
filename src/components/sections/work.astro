@@ -7,10 +7,10 @@ import { Image } from "astro:assets";
 import { projects } from "../../data/projects";
 ---
 
-<section id="work" class="section bg-zinc-950 text-white">
+<section id="work" class="section bg-dark-900 text-white">
   <div class="padding-global mb-12">
     <div class="container text-center">
-      <p class="text-zinc-400 font-mono text-sm uppercase tracking-widest mb-4">Featured work</p>
+      <p class="eyebrow mb-4">Featured work</p>
       <h2>Selected projects</h2>
     </div>
   </div>
@@ -31,7 +31,7 @@ import { projects } from "../../data/projects";
                     </div>
                     <div class="flex flex-col gap-2">
                       <h3>{project.title}</h3>
-                      <p class="text-zinc-400 leading-relaxed">{project.description}</p>
+                      <p class="text-white/70">{project.description}</p>
                     </div>
                   </div>
                   <Button url={project.link} target="_blank" text="View site" variant="secondary" />

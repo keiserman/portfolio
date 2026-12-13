@@ -1,33 +1,46 @@
 @font-face {
-  font-family: "Satoshi";
-  src: url("/fonts/Satoshi-Variable.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Google Sans Flex";
+  src: url("/fonts/GoogleSansFlex-Variable.woff2") format("woff2");
+  font-weight: 1 1000;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Geist Mono";
-  src: url("/fonts/GeistMono-Variable.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Google Sans Code";
+  src: url("/fonts/GoogleSansCode-Variable.woff2") format("woff2");
+  font-weight: 300 800;
   font-style: normal;
   font-display: swap;
 }
 
+html {
+  @apply bg-dark-900;
+}
+
 body {
+  @apply text-body text-white antialiased;
   overflow-x: hidden;
 }
 
 h1 {
-  @apply text-4xl md:text-6xl lg:text-7xl font-medium tracking-tight leading-[1.05];
+  @apply text-h1 font-medium text-balance;
 }
 
 h2 {
-  @apply text-3xl md:text-5xl font-medium tracking-tight;
+  @apply text-h2 font-medium text-balance;
 }
 
 h3 {
-  @apply text-xl md:text-2xl font-medium;
+  @apply text-h4 font-medium text-balance;
+}
+
+::selection {
+  @apply bg-white text-dark-900;
+}
+
+.eyebrow {
+  @apply font-mono text-eyebrow uppercase text-white/70;
 }
 
 .padding-global {
@@ -43,26 +56,26 @@ h3 {
 }
 
 .navbar-link {
-  @apply text-zinc-400 hover:text-white transition-colors;
+  @apply text-white/70 hover:text-white transition-colors;
 }
 
 .card {
-  @apply px-5 py-8 rounded-lg bg-zinc-900 border border-zinc-700;
+  @apply px-6 py-8 rounded-lg bg-dark-800 border border-white/10;
 }
 
 .icon {
-  @apply size-10 p-2 text-zinc-300 bg-zinc-800 rounded;
+  @apply size-10 p-2 text-white/80 bg-white/10 rounded;
 }
 
 input {
-  @apply px-3 py-2 bg-transparent border border-zinc-700 rounded-lg;
+  @apply px-3 py-2 bg-transparent border border-white/30 rounded-lg;
 }
 
 .swiper-pagination-bullet {
   width: 20px !important;
   height: 6px !important;
   border-radius: 999px !important;
-  background-color: rgb(82 82 91) !important;
+  background-color: rgb(255 255 255 / 0.3) !important;
   opacity: 1 !important;
   transition: width 0.3s ease, background-color 0.3s ease !important;
 }

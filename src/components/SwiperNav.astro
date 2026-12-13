@@ -1,19 +1,18 @@
 ---
 import { Icon } from "astro-icon/components";
+
+interface Props {
+  name: string;
+}
+
 const { name } = Astro.props;
+const buttonClass =
+  "inline-flex items-center justify-center size-12 rounded-full border border-white/30 text-white/70 hover:text-white hover:border-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 ---
 
-<button
-  id={`${name}-prev`}
-  class="p-2.5 rounded-full border border-zinc-700 text-zinc-400 hover:text-white hover:border-zinc-500 transition-colors"
-  aria-label="Previous"
->
-  <Icon name="lucide:arrow-left" class="size-4" />
+<button type="button" id={`${name}-prev`} class={buttonClass} aria-label="Previous slide">
+  <Icon name="lucide:arrow-left" class="size-5" aria-hidden="true" />
 </button>
-<button
-  id={`${name}-next`}
-  class="p-2.5 rounded-full border border-zinc-700 text-zinc-400 hover:text-white hover:border-zinc-500 transition-colors"
-  aria-label="Next"
->
-  <Icon name="lucide:arrow-right" class="size-4" />
+<button type="button" id={`${name}-next`} class={buttonClass} aria-label="Next slide">
+  <Icon name="lucide:arrow-right" class="size-5" aria-hidden="true" />
 </button>
