@@ -69,25 +69,18 @@ const { render = true, class: className } = Astro.props;
       width: 100vw;
       margin-inline: calc(50% - 50vw);
       overflow-x: clip;
-
-      /* Fades slides in and out at the edges. */
-      &::before,
-      &::after {
-        content: "";
-        position: absolute;
-        inset-block: 0;
-        z-index: 2;
-        width: 6rem;
-        pointer-events: none;
-      }
-      &::before {
-        left: 0;
-        background: linear-gradient(to right, var(--background), transparent);
-      }
-      &::after {
-        right: 0;
-        background: linear-gradient(to left, var(--background), transparent);
-      }
+      /* Room for a hovered card to grow and tilt inside the mask, which
+         hides anything outside this box. */
+      padding-block: var(--space-6);
+      margin-block: calc(var(--space-6) * -1);
+      /* Fades slides in and out at the edges, tilted cards included. */
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 6rem,
+        black calc(100% - 6rem),
+        transparent
+      );
     }
 
     .project-thumbs_slider {
@@ -108,7 +101,9 @@ const { render = true, class: className } = Astro.props;
       overflow: clip;
       border-radius: var(--radius-main);
       transform-origin: bottom;
-      transition: transform var(--hover-duration) var(--hover-ease);
+      transition:
+        transform var(--hover-duration) var(--hover-ease),
+        opacity var(--hover-duration) var(--hover-ease);
 
       @media (hover: hover) {
         &:hover {
@@ -116,6 +111,10 @@ const { render = true, class: className } = Astro.props;
         }
         &.tilt-back:hover {
           transform: scale(1.05) rotate(-2deg);
+        }
+        /* Fades every other card while one is hovered. */
+        .project-thumbs_wrap:has(.project-thumbs_item:hover) &:not(:hover) {
+          opacity: 0.4;
         }
       }
     }
