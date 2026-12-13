@@ -2,7 +2,7 @@
 export const SITE_NAME = "Kevin Eiserman";
 /** Fallback meta description for pages that don't set their own. */
 export const SITE_DESCRIPTION =
-  "Pixel-perfect Webflow development for agencies and brands. I turn detailed designs into fast, responsive Webflow sites — on time and on spec.";
+  "Pixel-perfect Webflow development for agencies and brands. I turn detailed designs into fast, responsive Webflow sites, on time and on spec.";
 /** Canonical origin. Resolves canonical URLs, social images, and the sitemap. */
 export const SITE_URL = "https://www.keiserman.com";
 /** Address every contact link and button points to. */

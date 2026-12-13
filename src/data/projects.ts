@@ -26,7 +26,7 @@ export const projects: Project[] = [
   {
     title: "A Bissel Bitachon",
     tags: ["Development"],
-    description: "A Bissel Bitachon is a movement to bring more faith and inner peace into your life—one small step at a time.",
+    description: "A Bissel Bitachon is a movement to bring more faith and inner peace into your life, one small step at a time.",
     image: aBisselBitachon,
     link: "https://www.abisselbitachon.com/",
   },
