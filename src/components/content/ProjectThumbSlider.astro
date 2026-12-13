@@ -51,13 +51,16 @@ const { render = true, class: className } = Astro.props;
     new Swiper(el, {
       modules: [Autoplay],
       slidesPerView: "auto",
-      spaceBetween: 16,
+      spaceBetween: 20,
       loop: true,
       speed: 600,
       grabCursor: true,
       autoplay: reduced
         ? false
         : { delay: 2000, disableOnInteraction: false, pauseOnMouseEnter: true },
+      breakpoints: {
+        768: { spaceBetween: 32 },
+      },
     });
   }
 </script>
