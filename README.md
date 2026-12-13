@@ -41,6 +41,7 @@ The same variables need to be set in the Vercel project settings.
 | `npm run dev`     | Start the local dev server          |
 | `npm run build`   | Build the site to `dist/`           |
 | `npm run preview` | Preview the production build        |
+| `npm run generate:images` | Regenerate the touch icon, PNG favicon and OG image |
 
 ## Project structure
 
@@ -53,8 +54,8 @@ src/
   pages/              Routes: / and /pricing
   styles/global.css   Global styles and font faces
 sanity/schemas/       Sanity schemas (project, testimonial)
-scripts/              One-off content migration and seed scripts
-public/               Fonts and static assets
+scripts/              Sanity seed script and image generator
+public/               Fonts, favicon, OG image, robots.txt
 ```
 
 ## Content (Sanity)
@@ -63,13 +64,23 @@ Projects and testimonials are managed in Sanity and fetched at build time.
 The schemas live in `sanity/schemas/`, and the Studio is configured in
 `sanity.config.ts`.
 
-The scripts in `scripts/` write to the dataset and need a write token:
+The seed script writes to the dataset and needs a write token:
 
 ```bash
 SANITY_TOKEN=your-token node scripts/seed-testimonials.mjs
 ```
 
 Never commit a token to the repo.
+
+## Favicon, OG image and sitemap
+
+`public/favicon.svg` is the source icon. `scripts/generate-images.mjs` builds
+`apple-touch-icon.png`, `favicon-32.png` and the 1200×630 `og-image.png` from it,
+drawing text with the site's own fonts. Edit the script and run
+`npm run generate:images` after changing the logo or headline.
+
+The sitemap is generated at build time by `@astrojs/sitemap` from the `site`
+URL in `astro.config.mjs`.
 
 ## Deployment
 
