@@ -8,6 +8,7 @@ import sanity from "@sanity/astro";
 const env = loadEnv("", process.cwd(), "PUBLIC_");
 
 export default defineConfig({
+  site: "https://www.keiserman.com",
   integrations: [
     tailwind(),
     icon(),

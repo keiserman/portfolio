@@ -4,7 +4,7 @@ const client = createClient({
   projectId: "2mmtz5gz",
   dataset: "production",
   apiVersion: "2024-01-01",
-  token: "skdHeZ8KflLbg9mpgDfvXgYPAjUWiRvAV5oPKxNysUUFFq68y09AZunmtSkGA3Rmd1I7EzwN3SSKQZbJg",
+  token: process.env.SANITY_TOKEN,
   useCdn: false,
 });
 

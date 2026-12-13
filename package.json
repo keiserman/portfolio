@@ -1,22 +1,16 @@
 {
   "name": "portfolio",
-  "description": "My portfolio site built with TailwindCSS.",
+  "description": "Kevin Eiserman's portfolio site, built with Astro, Tailwind and Sanity.",
   "version": "1.0.0",
   "scripts": {
     "dev": "astro dev",
-    "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview"
   },
   "dependencies": {
     "@astrojs/alpinejs": "^0.5.0",
     "@astrojs/tailwind": "^6.0.2",
-    "@fontsource-variable/dm-sans": "^5.0.6",
-    "@fontsource-variable/instrument-sans": "^5.1.0",
-    "@fontsource-variable/space-grotesk": "^5.1.0",
-    "@fontsource/dm-mono": "^5.1.0",
     "@iconify-json/lucide": "^1.2.102",
-    "@iconify-json/ph": "^1.2.1",
     "@sanity/astro": "^3.3.1",
     "@sanity/client": "^7.21.0",
     "@sanity/image-url": "^2.1.1",
@@ -24,10 +18,8 @@
     "alpinejs": "^3.14.9",
     "astro": "^5.7.0",
     "astro-icon": "^1.1.5",
-    "geist": "^1.7.0",
     "gsap": "^3.12.5",
     "split-type": "^0.3.4",
-    "styled-components": "^6.4.0",
     "swiper": "^12.1.3"
   },
   "devDependencies": {
@@ -43,7 +35,7 @@
     "type": "git",
     "url": "git+https://github.com/keiserman/portfolio.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC"
+  "author": "Kevin Eiserman",
+  "private": true,
+  "homepage": "https://www.keiserman.com"
 }

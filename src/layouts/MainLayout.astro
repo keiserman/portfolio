@@ -2,31 +2,41 @@
 import Header from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Kevin Eiserman — Webflow Developer for Agencies",
+  description = "Webflow developer specialising in B2B agency work. I build fast, scalable, Client-First Webflow sites — on time and on spec.",
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kevin Eiserman — Webflow Developer for Agencies</title>
-    <meta name="description" content="Webflow developer specialising in B2B agency work. I build fast, scalable, Client-First Webflow sites — on time and on spec." />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     <meta name="author" content="Kevin Eiserman" />
-    <link rel="canonical" href="https://kevineiserman.com/" />
+    <link rel="canonical" href={canonicalURL} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://kevineiserman.com/" />
-    <meta property="og:title" content="Kevin Eiserman — Webflow Developer for Agencies" />
-    <meta property="og:description" content="Webflow developer specialising in B2B agency work. I build fast, scalable, Client-First Webflow sites — on time and on spec." />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Kevin Eiserman — Webflow Developer for Agencies" />
-    <meta name="twitter:description" content="Webflow developer specialising in B2B agency work. I build fast, scalable, Client-First Webflow sites — on time and on spec." />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
 
-    <link rel="preconnect" href="https://api.fontshare.com" />
-    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,800,900&display=swap" rel="stylesheet" />
+    <link rel="preload" href="/fonts/Satoshi-Variable.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <Header />
