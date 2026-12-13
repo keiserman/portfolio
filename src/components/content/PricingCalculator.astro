@@ -1,0 +1,148 @@
+---
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Fieldset from "@/components/form/Fieldset.astro";
+import Input from "@/components/form/Input.astro";
+import Choice from "@/components/form/Choice.astro";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Utility classes. */
+  class?: string;
+}
+
+const { render = true, class: className } = Astro.props;
+
+const complexity = [
+  { value: "250", label: "Simple ($250/page)" },
+  { value: "500", label: "Standard ($500/page)" },
+  { value: "750", label: "Complex ($750/page)" },
+];
+
+const animation = [
+  { value: "0", label: "Standard (included)" },
+  { value: "150", label: "Complex (+$150/page)" },
+];
+---
+
+{render && (
+  <form
+    class:list={["pricing-calculator_wrap", "alignment-start", className]}
+    data-pricing-calculator
+  >
+    <Heading tag="h2" variant="h4">Pricing Calculator</Heading>
+
+    <Fieldset legend="How many unique pages does your site have?" legendStyle="label">
+      <Paragraph variant="small" class="color-faded">
+        Count only unique page designs you need developed. For example, a CMS
+        template page (like blog posts or projects) only counts once.
+      </Paragraph>
+      <Input
+        variant="number"
+        label="Number of pages"
+        labelHidden
+        name="pages"
+        value="1"
+        placeholder="1"
+        min="1"
+        max="50"
+      />
+    </Fieldset>
+
+    <Fieldset
+      legend="What is the typical complexity of your pages?"
+      legendStyle="label"
+    >
+      <Paragraph variant="small" class="color-faded">
+        Page complexity is usually based on how many sections a page has.
+        Simple: 2–4 sections, Standard: 8–12 sections, Complex: many custom
+        sections.
+      </Paragraph>
+      <Fieldset legend="Page complexity" legendStyle="hidden" variant="inline">
+        {complexity.map((option, i) => (
+          <Choice
+            type="radio"
+            variant="chip"
+            name="complexity"
+            label={option.label}
+            value={option.value}
+            checked={i === 0}
+          />
+        ))}
+      </Fieldset>
+    </Fieldset>
+
+    <Fieldset legend="Select animation level" legendStyle="label">
+      <Paragraph variant="small" class="color-faded">
+        Standard includes subtle fades and slides. Complex adds advanced
+        scroll-based animations.
+      </Paragraph>
+      <Fieldset legend="Animation level" legendStyle="hidden" variant="inline">
+        {animation.map((option, i) => (
+          <Choice
+            type="radio"
+            variant="chip"
+            name="animation"
+            label={option.label}
+            value={option.value}
+            checked={i === 0}
+          />
+        ))}
+      </Fieldset>
+    </Fieldset>
+
+    <p class="pricing-calculator_total text-style-h4">
+      Total: <output name="total" for="pages complexity animation">$250</output>
+    </p>
+  </form>
+)}
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>(
+    "[data-pricing-calculator]",
+  )) {
+    const output = form.querySelector<HTMLOutputElement>("output");
+    const number = (name: string) => {
+      const field = form.elements.namedItem(name) as
+        | HTMLInputElement
+        | RadioNodeList
+        | null;
+      return Number(field?.value) || 0;
+    };
+
+    const update = () => {
+      const pages = Math.min(50, Math.max(1, number("pages")));
+      const total = (number("complexity") + number("animation")) * pages;
+      if (output) output.value = `$${total.toLocaleString("en-US")}`;
+    };
+
+    form.addEventListener("input", update);
+    form.addEventListener("submit", (event) => event.preventDefault());
+    update();
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .pricing-calculator_wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-7);
+      width: 100%;
+      max-width: 48rem;
+      padding: var(--space-7) var(--space-6);
+      text-align: start;
+      background-color: var(--background);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-main);
+    }
+
+    .pricing-calculator_total {
+      margin: 0;
+      padding-top: var(--space-6);
+      border-top: var(--border-width) solid
+        color-mix(in lab, var(--text) 30%, transparent);
+    }
+  }
+</style>

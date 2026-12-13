@@ -10,8 +10,8 @@ import { fileURLToPath } from "url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const pub = (f) => join(root, "public", f);
 
-const sans = fontkit.openSync(pub("fonts/GoogleSansFlex-Variable.woff2"));
-const mono = fontkit.openSync(pub("fonts/GoogleSansCode-Variable.woff2"));
+const sans = fontkit.openSync(join(root, "src/assets/fonts/GoogleSansFlex-Variable.woff2"));
+const mono = fontkit.openSync(join(root, "src/assets/fonts/GoogleSansCode-Variable.woff2"));
 
 // Returns SVG markup for a line of text, drawn as paths.
 function text(str, { font, weight = 400, size, x, y, fill, tracking = 0, anchor = "start" }) {

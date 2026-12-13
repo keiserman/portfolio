@@ -1,39 +1,173 @@
 ---
-import MainLayout from "../layouts/MainLayout.astro";
-import Hero from "../components/sections/hero.astro";
-import Work from "../components/sections/work.astro";
-import Services from "../components/sections/services.astro";
-import Process from "../components/sections/process.astro";
-import Testimonials from "../components/sections/testimonials.astro";
-import CTA from "../components/sections/cta.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/wrapper/Section.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Button from "@/components/Button.astro";
+import Card from "@/components/item/Card.astro";
+import Slider from "@/components/interactive/Slider.astro";
+import ProjectMarquee from "@/components/content/ProjectMarquee.astro";
+import ProjectCard from "@/components/content/ProjectCard.astro";
+import TestimonialCard from "@/components/content/TestimonialCard.astro";
+import DotGrid from "@/components/content/DotGrid.astro";
+import monitor from "@/assets/icons/monitor.svg";
+import refresh from "@/assets/icons/refresh-cw.svg";
+import penTool from "@/assets/icons/pen-tool.svg";
+import { projects } from "@/data/projects.ts";
+import { testimonials } from "@/data/testimonials.ts";
+import { CONTACT_EMAIL } from "@/consts.ts";
+
+const contact = `mailto:${CONTACT_EMAIL}`;
+
+const services = [
+  {
+    icon: monitor,
+    title: "Webflow Development",
+    text: "I specialize in Webflow development, creating websites that are not only visually stunning but also packed with advanced functionality.",
+  },
+  {
+    icon: refresh,
+    title: "WordPress to Webflow",
+    text: "I can rebuild an existing WordPress site in Webflow with 1:1 pixel-perfect precision. No more plugins and slow site speed.",
+  },
+  {
+    icon: penTool,
+    title: "Web Design",
+    text: "Whether you need a design from scratch or want to refine an existing one, I make sure your site looks great and works flawlessly.",
+  },
+];
+
+const steps = [
+  {
+    title: "Initial Consultation",
+    text: "We’ll discuss your project’s scope, functionality, and design needs via email or a call. I’m comfortable working with designs in Figma, Adobe XD, or any other platform.",
+  },
+  {
+    title: "Quote & Timeline",
+    text: "I’ll provide a detailed quote and timeline, so there are no surprises along the way.",
+  },
+  {
+    title: "Development",
+    text: "Once we’re aligned, I’ll start building. You’ll get a staging link so you can follow progress and give feedback in real time.",
+  },
+  {
+    title: "Handover & Training",
+    text: "When the site is done, I hand over everything along with tutorial videos, so you — or your client — can manage and update content with ease.",
+  },
+];
 ---
 
-<MainLayout>
-  <Hero />
-  <Work />
-  <Services />
-  <Process />
-  <Testimonials />
-  <CTA />
-  <script>
-    import { gsap } from "gsap";
-    import { ScrollTrigger } from "gsap/ScrollTrigger";
+<BaseLayout title="Webflow Developer">
+  <!-- Hero -->
+  <Section
+    id="hero"
+    fullHeight
+    paddingTop="small"
+    containerClass="justify-content-between"
+  >
+    <ProjectMarquee />
+    <ContentWrapper>
+      <Heading tag="h1" maxWidth={24}>
+        Pixel-perfect Webflow development for agencies and brands.
+      </Heading>
+    </ContentWrapper>
+    <ContentWrapper variant="auto-width">
+      <Paragraph variant="large" maxWidth={36} class="color-faded">
+        I turn detailed designs into fast, responsive Webflow sites — for
+        agencies that need a reliable development partner, and for businesses
+        ready for a better website.
+      </Paragraph>
+      <ButtonWrapper slot="column2" marginTop="0">
+        <Button href={contact}>Start a project</Button>
+        <Button href="#work" emphasis="secondary">View work</Button>
+      </ButtonWrapper>
+    </ContentWrapper>
+  </Section>
 
-    gsap.registerPlugin(ScrollTrigger);
+  <!-- Work -->
+  <Section id="work" align="center">
+    <ContentWrapper centered>
+      <Eyebrow>Featured work</Eyebrow>
+      <Heading>Selected projects</Heading>
+    </ContentWrapper>
+    <Slider label="Selected projects" xsmall={1.08} medium={1.35}>
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </Slider>
+  </Section>
 
-    // Elements marked data-animate="fade" sharpen and brighten as they scroll in.
-    document.querySelectorAll("[data-animate='fade']").forEach((element) => {
-      gsap.from(element, {
-        opacity: 0.2,
-        scale: 0.98,
-        filter: "blur(0.125rem)",
-        scrollTrigger: {
-          trigger: element,
-          start: "top 85%",
-          end: "bottom 85%",
-          scrub: 0.5,
-        },
-      });
-    });
-  </script>
-</MainLayout>
+  <!-- Services -->
+  <Section id="services">
+    <ContentWrapper>
+      <Eyebrow>Services</Eyebrow>
+      <Heading>What I can do</Heading>
+    </ContentWrapper>
+    <Grid medium={2} large={3} class="scroll-fade">
+      {services.map((service) => (
+        <Card
+          icon={service.icon}
+          heading={service.title}
+          text={service.text}
+        />
+      ))}
+    </Grid>
+  </Section>
+
+  <!-- Process -->
+  <Section id="process" class="background-2">
+    <ContentWrapper variant="sticky-content">
+      <Eyebrow>Process</Eyebrow>
+      <Heading>How I work</Heading>
+      <Paragraph variant="large" maxWidth={42} class="color-faded">
+        My process is straightforward and transparent, so you’re informed and
+        comfortable every step of the way.
+      </Paragraph>
+      <ButtonWrapper>
+        <Button href={contact} emphasis="secondary">Start your project</Button>
+      </ButtonWrapper>
+      <Grid slot="column2">
+        {steps.map((step, i) => (
+          <Card
+            eyebrow={String(i + 1).padStart(2, "0")}
+            heading={step.title}
+            text={step.text}
+            class="background-1 scroll-fade"
+          />
+        ))}
+      </Grid>
+    </ContentWrapper>
+  </Section>
+
+  <!-- Testimonials -->
+  <Section id="testimonials">
+    <ContentWrapper>
+      <Eyebrow>Testimonials</Eyebrow>
+      <Heading maxWidth={20}>What clients say about working with me.</Heading>
+    </ContentWrapper>
+    <Slider label="Testimonials" variant="contained" medium={2}>
+      {testimonials.map((testimonial) => (
+        <TestimonialCard testimonial={testimonial} />
+      ))}
+    </Slider>
+  </Section>
+
+  <!-- Contact -->
+  <Section id="contact" paddingTop="large" paddingBottom="large" align="center">
+    <DotGrid slot="background" />
+    <ContentWrapper centered>
+      <Heading>Let’s work together</Heading>
+      <Paragraph variant="large" maxWidth={42} class="color-faded">
+        With a background in design, I know the care that goes into creating
+        visuals, and I make sure your vision translates 1:1 from Figma to
+        Webflow. I’m here to be your go-to developer.
+      </Paragraph>
+      <ButtonWrapper>
+        <Button href={contact}>Start a project</Button>
+        <Button href="#work" emphasis="secondary">View work</Button>
+      </ButtonWrapper>
+    </ContentWrapper>
+  </Section>
+</BaseLayout>

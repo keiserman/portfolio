@@ -1,0 +1,86 @@
+---
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import Button from "@/components/Button.astro";
+import Img from "@/components/media/Img.astro";
+import type { Project } from "@/data/projects.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Project to show. */
+  project?: Project;
+  /** Utility classes. */
+  class?: string;
+}
+
+const { render = true, project, class: className } = Astro.props;
+---
+
+{render && project && (
+  <article class:list={["project-card_wrap", "alignment-start", className]}>
+    <div class="project-card_content">
+      <div>
+        <Eyebrow>{project.tags.join(" · ")}</Eyebrow>
+        <Heading tag="h3" variant="h4">
+          {project.title}
+        </Heading>
+        <Paragraph class="color-faded">{project.description}</Paragraph>
+      </div>
+      <ButtonWrapper>
+        <Button href={project.link} emphasis="secondary" target="_blank">
+          View site
+        </Button>
+      </ButtonWrapper>
+    </div>
+    <div class="project-card_visual">
+      <Img
+        src={project.image}
+        alt={project.title}
+        variant="constrained"
+        width={1200}
+        quality="mid"
+        class="cover"
+      />
+    </div>
+  </article>
+)}
+
+<style is:global>
+  @layer components {
+    .project-card_wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      height: 100%;
+      padding: var(--space-6);
+      text-align: start;
+      background-color: var(--background-2);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-main);
+
+      @media (width >= 48rem) {
+        grid-template-columns: 2fr 3fr;
+      }
+    }
+
+    .project-card_content {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-8);
+    }
+
+    .project-card_visual {
+      aspect-ratio: 16 / 9;
+      overflow: clip;
+      border-radius: var(--radius-small);
+
+      @media (width >= 48rem) {
+        aspect-ratio: auto;
+      }
+    }
+  }
+</style>

@@ -12,7 +12,9 @@
 !.env.example
 
 # local tooling
-.claude/
+.claude/*
+!.claude/skills/
+.lighthouseci/
 
 # OS
 .DS_Store

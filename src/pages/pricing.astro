@@ -1,11 +1,16 @@
 ---
-import MainLayout from "../layouts/MainLayout.astro";
-import PricingSection from "../components/sections/pricing-section.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/wrapper/Section.astro";
+import Heading from "@/components/typography/Heading.astro";
+import PricingCalculator from "@/components/content/PricingCalculator.astro";
 ---
 
-<MainLayout
-  title="Pricing — Kevin Eiserman"
+<BaseLayout
+  title="Pricing"
   description="Estimate the cost of your Webflow build with a quick pricing calculator."
 >
-  <PricingSection />
-</MainLayout>
+  <Section align="center">
+    <Heading tag="h1" variant="h2">How much will my website cost?</Heading>
+    <PricingCalculator />
+  </Section>
+</BaseLayout>
