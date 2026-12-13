@@ -9,6 +9,7 @@ My portfolio site, for my work as a Webflow developer for agencies.
 - [Astro 7](https://astro.build/): static site generator
 - [Lumos for Astro](https://lumosframework.com/docs/): components, tokens and
   utility classes in plain CSS
+- [Swiper](https://swiperjs.com/): hero, work and testimonial sliders
 - [Lucide](https://lucide.dev/) icons, copied into `src/assets/icons/`
 - Hosted on [Vercel](https://vercel.com/)
 
@@ -37,12 +38,14 @@ The dev server runs at http://localhost:4321. No environment variables are neede
 src/
   assets/             Fonts, icons, logo and project cover images
   components/         Lumos components, grouped by role (wrapper, typography, item…)
-    content/          Site-specific blocks: ProjectMarquee, ProjectCard,
-                      TestimonialCard, DotGrid, PricingCalculator
+    content/          Site-specific blocks: sliders (ProjectThumbSlider,
+                      ProjectSlider, TestimonialSlider, SliderControls),
+                      cards, DotGrid, PricingCalculator
   data/               Projects and testimonials
   layouts/            BaseLayout (head, nav, footer)
   pages/              Routes: /, /pricing, /404, /robots.txt
   styles/             base.css (tokens, themes), patterns.css, utilities.css
+  utils/slider.ts     Wires Swiper to SliderControls' arrows and dots
   consts.ts           Site name, description, URL and contact email
 scripts/              Image generator for the favicon and OG image
 public/               Favicon and OG image
@@ -72,7 +75,7 @@ Projects and testimonials live in `src/data/`.
 **Add a project:** put a 16:9 cover image (2880×1620 works well) in
 `src/assets/projects/`, import it at the top of `src/data/projects.ts`, and
 add an entry to the `projects` array. The array order is the display order in
-both the hero marquee and the work slider. Astro resizes and converts the
+both the hero slider and the work slider. Astro resizes and converts the
 images to WebP at build time.
 
 **Add a testimonial:** add an entry to the array in `src/data/testimonials.ts`.

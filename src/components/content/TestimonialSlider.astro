@@ -1,0 +1,72 @@
+---
+import TestimonialCard from "@/components/content/TestimonialCard.astro";
+import SliderControls from "@/components/content/SliderControls.astro";
+import { testimonials } from "@/data/testimonials.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Utility classes. */
+  class?: string;
+}
+
+const { render = true, class: className } = Astro.props;
+---
+
+{render && testimonials.length > 0 && (
+  <div class:list={["testimonial-slider_wrap", className]}>
+    <div class="swiper testimonial-slider_slider" aria-label="Testimonials">
+      <div class="swiper-wrapper">
+        {testimonials.map((testimonial) => (
+          <div class="swiper-slide testimonial-slider_slide">
+            <TestimonialCard testimonial={testimonial} />
+          </div>
+        ))}
+      </div>
+    </div>
+    <SliderControls variant="split" />
+  </div>
+)}
+
+<script>
+  import Swiper from "swiper";
+  import { Navigation, Pagination } from "swiper/modules";
+  import { sliderControls } from "@/utils/slider.ts";
+
+  for (const root of document.querySelectorAll<HTMLElement>(
+    ".testimonial-slider_wrap",
+  )) {
+    const el = root.querySelector<HTMLElement>(".testimonial-slider_slider");
+    if (!el) continue;
+
+    new Swiper(el, {
+      modules: [Navigation, Pagination],
+      slidesPerView: 1,
+      spaceBetween: 16,
+      ...sliderControls(root),
+      breakpoints: {
+        768: { slidesPerView: 2 },
+      },
+    });
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .testimonial-slider_wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+      width: 100%;
+      min-width: 0;
+    }
+
+    .testimonial-slider_slider {
+      width: 100%;
+    }
+
+    .testimonial-slider_slide {
+      height: auto;
+    }
+  }
+</style>

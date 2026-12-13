@@ -1,0 +1,123 @@
+---
+import Img from "@/components/media/Img.astro";
+import { projects } from "@/data/projects.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Utility classes. */
+  class?: string;
+}
+
+const { render = true, class: className } = Astro.props;
+---
+
+{render && projects.length > 0 && (
+  <div class:list={["project-thumbs_wrap", className]}>
+    <div class="swiper project-thumbs_slider" aria-label="Recent projects">
+      <div class="swiper-wrapper">
+        {projects.map((project, i) => (
+          <div class="swiper-slide project-thumbs_slide">
+            <div
+              class:list={["project-thumbs_item", i % 2 === 1 && "tilt-back"]}
+            >
+              <Img
+                src={project.image}
+                alt={project.title}
+                variant="constrained"
+                height={300}
+                quality="mid"
+                loading="eager"
+                draggable="false"
+                class="height-full width-auto"
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+)}
+
+<script>
+  import Swiper from "swiper";
+  import { Autoplay } from "swiper/modules";
+
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  for (const el of document.querySelectorAll<HTMLElement>(
+    ".project-thumbs_slider",
+  )) {
+    new Swiper(el, {
+      modules: [Autoplay],
+      slidesPerView: "auto",
+      spaceBetween: 16,
+      loop: true,
+      speed: 600,
+      grabCursor: true,
+      autoplay: reduced
+        ? false
+        : { delay: 2000, disableOnInteraction: false, pauseOnMouseEnter: true },
+    });
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .project-thumbs_wrap {
+      position: relative;
+      width: 100vw;
+      margin-inline: calc(50% - 50vw);
+      overflow-x: clip;
+
+      /* Fades slides in and out at the edges. */
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        z-index: 2;
+        width: 6rem;
+        pointer-events: none;
+      }
+      &::before {
+        left: 0;
+        background: linear-gradient(to right, var(--background), transparent);
+      }
+      &::after {
+        right: 0;
+        background: linear-gradient(to left, var(--background), transparent);
+      }
+    }
+
+    .project-thumbs_slider {
+      overflow: visible;
+      padding-inline: var(--site-margin);
+
+      & .swiper-wrapper {
+        align-items: flex-end;
+      }
+    }
+
+    .project-thumbs_slide {
+      width: auto;
+    }
+
+    .project-thumbs_item {
+      height: clamp(8.75rem, 6.25rem + 12.5vw, 13.75rem);
+      overflow: clip;
+      border-radius: var(--radius-main);
+      transform-origin: bottom;
+      transition: transform var(--hover-duration) var(--hover-ease);
+
+      @media (hover: hover) {
+        &:hover {
+          transform: scale(1.05) rotate(2deg);
+        }
+        &.tilt-back:hover {
+          transform: scale(1.05) rotate(-2deg);
+        }
+      }
+    }
+  }
+</style>

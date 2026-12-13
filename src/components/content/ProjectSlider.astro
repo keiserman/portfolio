@@ -1,0 +1,97 @@
+---
+import ProjectCard from "@/components/content/ProjectCard.astro";
+import SliderControls from "@/components/content/SliderControls.astro";
+import { projects } from "@/data/projects.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Utility classes. */
+  class?: string;
+}
+
+const { render = true, class: className } = Astro.props;
+---
+
+{render && projects.length > 0 && (
+  <div class:list={["project-slider_wrap", className]}>
+    <div class="swiper project-slider_slider" aria-label="Selected projects">
+      <div class="swiper-wrapper">
+        {projects.map((project) => (
+          <div class="swiper-slide project-slider_slide">
+            <ProjectCard project={project} />
+          </div>
+        ))}
+      </div>
+    </div>
+    <SliderControls />
+  </div>
+)}
+
+<script>
+  import Swiper from "swiper";
+  import { Autoplay, Navigation, Pagination } from "swiper/modules";
+  import { sliderControls } from "@/utils/slider.ts";
+
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  for (const root of document.querySelectorAll<HTMLElement>(
+    ".project-slider_wrap",
+  )) {
+    const el = root.querySelector<HTMLElement>(".project-slider_slider");
+    if (!el) continue;
+
+    new Swiper(el, {
+      modules: [Autoplay, Navigation, Pagination],
+      slidesPerView: 1.08,
+      centeredSlides: true,
+      spaceBetween: 20,
+      loop: true,
+      speed: 900,
+      autoplay: reduced
+        ? false
+        : { delay: 6000, disableOnInteraction: false, pauseOnMouseEnter: true },
+      ...sliderControls(root),
+      breakpoints: {
+        768: { slidesPerView: 1.35, spaceBetween: 28 },
+      },
+    });
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .project-slider_wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+      width: 100vw;
+      margin-inline: calc(50% - 50vw);
+      overflow-x: clip;
+    }
+
+    .project-slider_slider {
+      width: 100%;
+      overflow: visible;
+    }
+
+    /* Slides stretch to the tallest; all but the active one recede. */
+    .project-slider_slide {
+      height: auto;
+      transition:
+        scale 0.7s ease-out,
+        opacity 0.7s ease-out,
+        filter 0.7s ease-out;
+
+      &:not(.swiper-slide-active) {
+        scale: 0.9;
+        opacity: 0.5;
+        filter: blur(0.25rem);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+  }
+</style>

@@ -1,0 +1,97 @@
+---
+import Button from "@/components/Button.astro";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Control layout. */
+  variant?: "stacked" | "split";
+  /** Utility classes. */
+  class?: string;
+}
+
+const { render = true, variant = "stacked", class: className } = Astro.props;
+---
+
+{render && (
+  <div
+    class:list={[
+      "slider-controls_wrap",
+      variant !== "stacked" && variant,
+      className,
+    ]}
+  >
+    <div class="slider-controls_dots" data-slider-dots />
+    <div class="slider-controls_steps">
+      <Button
+        variant="arrow"
+        emphasis="secondary"
+        direction="back"
+        label="Previous slide"
+        element="button"
+        data-slider-prev
+      />
+      <Button
+        variant="arrow"
+        emphasis="secondary"
+        label="Next slide"
+        element="button"
+        data-slider-next
+      />
+    </div>
+  </div>
+)}
+
+<style is:global>
+  @layer components {
+    .slider-controls_wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-6);
+      width: 100%;
+
+      &.split {
+        flex-direction: row-reverse;
+        justify-content: space-between;
+      }
+    }
+
+    .slider-controls_dots {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .slider-controls_steps {
+      display: flex;
+      gap: var(--space-2);
+    }
+
+    /* Rendered by Swiper; the ::before widens the tap area. */
+    .slider-controls_dot {
+      position: relative;
+      width: 1.25rem;
+      height: 0.375rem;
+      padding: 0;
+      background-color: color-mix(in lab, var(--text) 30%, transparent);
+      border: 0;
+      border-radius: var(--radius-round);
+      cursor: pointer;
+      transition:
+        width var(--hover-duration) var(--hover-ease),
+        background-color var(--hover-duration) var(--hover-ease);
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: -1.25rem -0.375rem;
+      }
+
+      &.is-active {
+        width: 2.5rem;
+        background-color: var(--text);
+      }
+    }
+  }
+</style>

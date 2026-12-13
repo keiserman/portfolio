@@ -9,16 +9,13 @@ import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
 import Button from "@/components/Button.astro";
 import Card from "@/components/item/Card.astro";
-import Slider from "@/components/interactive/Slider.astro";
-import ProjectMarquee from "@/components/content/ProjectMarquee.astro";
-import ProjectCard from "@/components/content/ProjectCard.astro";
-import TestimonialCard from "@/components/content/TestimonialCard.astro";
+import ProjectThumbSlider from "@/components/content/ProjectThumbSlider.astro";
+import ProjectSlider from "@/components/content/ProjectSlider.astro";
+import TestimonialSlider from "@/components/content/TestimonialSlider.astro";
 import DotGrid from "@/components/content/DotGrid.astro";
 import monitor from "@/assets/icons/monitor.svg";
 import refresh from "@/assets/icons/refresh-cw.svg";
 import penTool from "@/assets/icons/pen-tool.svg";
-import { projects } from "@/data/projects.ts";
-import { testimonials } from "@/data/testimonials.ts";
 import { CONTACT_EMAIL } from "@/consts.ts";
 
 const contact = `mailto:${CONTACT_EMAIL}`;
@@ -69,7 +66,7 @@ const steps = [
     paddingTop="small"
     containerClass="justify-content-between"
   >
-    <ProjectMarquee />
+    <ProjectThumbSlider />
     <ContentWrapper>
       <Heading tag="h1" maxWidth={24}>
         Pixel-perfect Webflow development for agencies and brands.
@@ -94,9 +91,7 @@ const steps = [
       <Eyebrow>Featured work</Eyebrow>
       <Heading>Selected projects</Heading>
     </ContentWrapper>
-    <Slider label="Selected projects" xsmall={1.08} medium={1.35}>
-      {projects.map((project) => <ProjectCard project={project} />)}
-    </Slider>
+    <ProjectSlider />
   </Section>
 
   <!-- Services -->
@@ -147,11 +142,7 @@ const steps = [
       <Eyebrow>Testimonials</Eyebrow>
       <Heading maxWidth={20}>What clients say about working with me.</Heading>
     </ContentWrapper>
-    <Slider label="Testimonials" variant="contained" medium={2}>
-      {testimonials.map((testimonial) => (
-        <TestimonialCard testimonial={testimonial} />
-      ))}
-    </Slider>
+    <TestimonialSlider />
   </Section>
 
   <!-- Contact -->
