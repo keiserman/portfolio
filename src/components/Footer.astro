@@ -1,17 +1,17 @@
 ---
+import Container from "./ui/Container.astro";
 ---
 
-<footer class="border-t border-white/10 bg-dark-900 text-white">
-  <div class="padding-global">
-    <div class="container flex flex-col md:flex-row items-center justify-between gap-4 py-8">
-      <p class="text-white/50 text-sm font-mono">
-        &copy; {new Date().getFullYear()} Kevin Eiserman
-      </p>
-      <div class="flex gap-6">
-        <a href="mailto:hello@keiserman.com" class="text-white/50 hover:text-white text-sm transition-colors">
-          hello@keiserman.com
-        </a>
-      </div>
-    </div>
-  </div>
+<footer
+  class="border-t border-line bg-surface py-8 text-body-sm text-content-subtle"
+>
+  <Container
+    class="flex flex-col items-center justify-between gap-4 md:flex-row"
+  >
+    <p class="font-mono">&copy; {new Date().getFullYear()} Kevin Eiserman</p>
+    <a
+      href="mailto:hello@keiserman.com"
+      class="transition-colors hover:text-content">hello@keiserman.com</a
+    >
+  </Container>
 </footer>

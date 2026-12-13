@@ -1,35 +1,34 @@
 ---
-import Button from "../Button.astro";
-import { Icon } from "astro-icon/components";
+import Button from "../ui/Button.astro";
 import DotGrid from "../DotGrid.astro";
+import Section from "../ui/Section.astro";
+import SectionHeader from "../ui/SectionHeader.astro";
+import { Icon } from "astro-icon/components";
 ---
 
-<section id="contact" class="section bg-dark-900 text-white relative overflow-hidden">
-  <DotGrid />
-  <!-- Fade the dots out at the edges and behind the text so it stays readable -->
-  <div
-    class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_50%_45%_at_center,theme(colors.dark.900/90%),transparent)]"
-    aria-hidden="true"
-  >
-  </div>
-  <div
-    class="absolute inset-0 pointer-events-none bg-gradient-to-b from-dark-900 via-transparent to-dark-900"
-    aria-hidden="true"
-  >
-  </div>
-  <div class="padding-global relative">
-    <div class="container flex flex-col items-center text-center gap-6">
-      <h2>Let’s work together</h2>
-      <p class="text-body-lg text-white/70 max-w-2xl">
-        With a background in design, I know the care that goes into creating visuals, and I make sure your vision translates 1:1
-        from Figma to Webflow. I’m here to be your go-to developer.
-      </p>
-      <div class="flex flex-wrap justify-center gap-3 mt-4">
-        <Button url="mailto:hello@keiserman.com" text="Start a project" class="!self-auto">
-          <Icon name="lucide:arrow-right" class="size-4" />
-        </Button>
-        <Button url="#work" text="View work" variant="secondary" class="!self-auto" />
-      </div>
+<Section id="contact" size="lg">
+  <Fragment slot="background">
+    <DotGrid />
+    <!-- Fade the dots out behind the text and at the top and bottom edges -->
+    <div
+      class="pointer-events-none absolute inset-0 bg-spotlight"
+      aria-hidden="true"
+    >
     </div>
-  </div>
-</section>
+    <div
+      class="pointer-events-none absolute inset-0 bg-gradient-to-b from-surface via-transparent to-surface"
+      aria-hidden="true"
+    >
+    </div>
+  </Fragment>
+  <SectionHeader
+    title="Let’s work together"
+    intro="With a background in design, I know the care that goes into creating visuals, and I make sure your vision translates 1:1 from Figma to Webflow. I’m here to be your go-to developer."
+    align="center"
+  >
+    <Button url="mailto:hello@keiserman.com" text="Start a project">
+      <Icon name="lucide:arrow-right" class="size-4" />
+    </Button>
+    <Button url="#work" text="View work" variant="secondary" />
+  </SectionHeader>
+</Section>

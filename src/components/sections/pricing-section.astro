@@ -1,12 +1,11 @@
 ---
 import PricingCalculator from "../PricingCalculator.astro";
+import Section from "../ui/Section.astro";
 ---
 
-<section class="py-32 bg-dark-900 text-white">
-  <div class="padding-global">
-    <div class="max-w-screen-md m-auto">
-      <h2 class="text-center mb-8">How much will my website cost?</h2>
-      <PricingCalculator />
-    </div>
+<Section>
+  <div class="mx-auto flex max-w-3xl flex-col gap-8">
+    <h2 class="text-center">How much will my website cost?</h2>
+    <PricingCalculator />
   </div>
-</section>
+</Section>

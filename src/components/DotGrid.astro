@@ -9,7 +9,10 @@ interface Props {
 const { class: className = "" } = Astro.props;
 ---
 
-<div class={`absolute inset-0 pointer-events-none text-white ${className}`} aria-hidden="true">
+<div
+  class={`absolute inset-0 pointer-events-none text-content ${className}`}
+  aria-hidden="true"
+>
   <canvas data-dot-grid class="block size-full"></canvas>
 </div>
 
@@ -58,7 +61,13 @@ const { class: className = "" } = Astro.props;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const [r, g, b] = (getComputedStyle(canvas).color.match(/\d+(\.\d+)?/g) ?? ["255", "255", "255"]).map(Number);
+    const [r, g, b] = (
+      getComputedStyle(canvas).color.match(/\d+(\.\d+)?/g) ?? [
+        "255",
+        "255",
+        "255",
+      ]
+    ).map(Number);
     const mouse = { x: -9999, y: -9999 };
     let dots: Dot[] = [];
     let width = 0;
@@ -118,14 +127,30 @@ const { class: className = "" } = Astro.props;
 
         const angle = Math.atan2(dy, dx);
         const push = t * CONFIG.maxDisplacement;
-        dot.scrollNudge = lerp(dot.scrollNudge, 0, 1 - CONFIG.scrollDecay) + scrollVelocity * CONFIG.scrollStrength;
+        dot.scrollNudge =
+          lerp(dot.scrollNudge, 0, 1 - CONFIG.scrollDecay) +
+          scrollVelocity * CONFIG.scrollStrength;
 
         dot.drawX = lerp(dot.drawX, dot.baseX + Math.cos(angle) * push, 0.18);
-        dot.drawY = lerp(dot.drawY, dot.baseY + Math.sin(angle) * push + dot.scrollNudge, 0.18);
+        dot.drawY = lerp(
+          dot.drawY,
+          dot.baseY + Math.sin(angle) * push + dot.scrollNudge,
+          0.18,
+        );
 
-        const pulse = Math.sin(time * CONFIG.pulseSpeed * dot.pulseFreq + dot.pulsePhase) * CONFIG.pulseAmount;
-        dot.radius = lerp(dot.radius, lerp(CONFIG.baseDotRadius, CONFIG.maxDotRadius, t) + pulse, 0.18);
-        dot.opacity = lerp(dot.opacity, lerp(CONFIG.baseOpacity, CONFIG.activeOpacity, t), 0.18);
+        const pulse =
+          Math.sin(time * CONFIG.pulseSpeed * dot.pulseFreq + dot.pulsePhase) *
+          CONFIG.pulseAmount;
+        dot.radius = lerp(
+          dot.radius,
+          lerp(CONFIG.baseDotRadius, CONFIG.maxDotRadius, t) + pulse,
+          0.18,
+        );
+        dot.opacity = lerp(
+          dot.opacity,
+          lerp(CONFIG.baseOpacity, CONFIG.activeOpacity, t),
+          0.18,
+        );
 
         drawDot(dot);
       }
@@ -179,13 +204,21 @@ const { class: className = "" } = Astro.props;
       mouse.x = -9999;
       mouse.y = -9999;
     };
-    document.addEventListener("mousemove", (e) => setPointer(e.clientX, e.clientY));
+    document.addEventListener("mousemove", (e) =>
+      setPointer(e.clientX, e.clientY),
+    );
     document.addEventListener("mouseleave", clearPointer);
-    document.addEventListener("touchmove", (e) => setPointer(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+    document.addEventListener(
+      "touchmove",
+      (e) => setPointer(e.touches[0].clientX, e.touches[0].clientY),
+      { passive: true },
+    );
     document.addEventListener("touchend", clearPointer);
 
     syncSize();
   }
 
-  document.querySelectorAll<HTMLCanvasElement>("canvas[data-dot-grid]").forEach(initDotGrid);
+  document
+    .querySelectorAll<HTMLCanvasElement>("canvas[data-dot-grid]")
+    .forEach(initDotGrid);
 </script>

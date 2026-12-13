@@ -1,5 +1,8 @@
 ---
-import Button from "../Button.astro";
+import Button from "../ui/Button.astro";
+import Card from "../ui/Card.astro";
+import Section from "../ui/Section.astro";
+import SectionHeader from "../ui/SectionHeader.astro";
 import { Icon } from "astro-icon/components";
 
 const steps = [
@@ -22,34 +25,42 @@ const steps = [
 ];
 ---
 
-<section id="process" class="section bg-dark-800 text-white">
-  <div class="padding-global">
-    <div class="container">
-      <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-start">
-        <div class="flex flex-col gap-8 md:sticky md:top-32">
-          <div class="flex flex-col gap-4">
-            <p class="eyebrow">Process</p>
-            <h2>How I work</h2>
-            <p class="text-body-lg text-white/70 max-w-md">
-              My process is straightforward and transparent, so you’re informed and comfortable every step of the way.
-            </p>
-          </div>
-          <Button url="mailto:hello@keiserman.com" text="Start your project" variant="secondary">
-            <Icon name="lucide:arrow-right" class="size-4" />
-          </Button>
-        </div>
-        <ol class="flex flex-col gap-4">
-          {
-            steps.map((step, i) => (
-              <li class="card !bg-dark-900 flex flex-col gap-3" data-animate="fade">
-                <span class="font-mono text-eyebrow text-white/50">{String(i + 1).padStart(2, "0")}</span>
-                <h3>{step.title}</h3>
-                <p class="text-white/70">{step.text}</p>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
-    </div>
+<Section
+  id="process"
+  surface="raised"
+  class="grid items-start gap-12 md:grid-cols-2 md:gap-16"
+>
+  <div class="md:sticky md:top-32">
+    <SectionHeader
+      eyebrow="Process"
+      title="How I work"
+      intro="My process is straightforward and transparent, so you’re informed and comfortable every step of the way."
+    >
+      <Button
+        url="mailto:hello@keiserman.com"
+        text="Start your project"
+        variant="secondary"
+      >
+        <Icon name="lucide:arrow-right" class="size-4" />
+      </Button>
+    </SectionHeader>
   </div>
-</section>
+  <ol class="flex flex-col gap-4">
+    {
+      steps.map((step, i) => (
+        <Card
+          as="li"
+          surface="base"
+          class="flex flex-col gap-3"
+          data-animate="fade"
+        >
+          <span class="font-mono text-eyebrow text-content-subtle">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <h3>{step.title}</h3>
+          <p class="text-content-muted">{step.text}</p>
+        </Card>
+      ))
+    }
+  </ol>
+</Section>

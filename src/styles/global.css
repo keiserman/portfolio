@@ -1,3 +1,5 @@
+/* Fonts */
+
 @font-face {
   font-family: "Google Sans Flex";
   src: url("/fonts/GoogleSansFlex-Variable.woff2") format("woff2");
@@ -14,73 +16,69 @@
   font-display: swap;
 }
 
+/* Base elements */
+
 html {
-  @apply bg-dark-900;
+  @apply bg-surface;
 }
 
 body {
-  @apply text-body text-white antialiased;
-  overflow-x: hidden;
+  @apply overflow-x-hidden text-body text-content antialiased;
 }
 
 h1 {
-  @apply text-h1 font-medium text-balance;
+  @apply text-balance text-h1 font-medium;
 }
 
 h2 {
-  @apply text-h2 font-medium text-balance;
+  @apply text-balance text-h2 font-medium;
 }
 
 h3 {
-  @apply text-h4 font-medium text-balance;
+  @apply text-balance text-h4 font-medium;
 }
 
 ::selection {
-  @apply bg-white text-dark-900;
+  @apply bg-content text-content-inverse;
 }
 
-.eyebrow {
-  @apply font-mono text-eyebrow uppercase text-white/70;
+/*
+ * Slider (Swiper) modifiers. Swiper ships its own CSS; these classes are
+ * combined with Swiper's so they win on specificity without !important.
+ */
+
+/* Let slides show outside the slider's box */
+.swiper.slider-bleed {
+  @apply overflow-visible;
 }
 
-.padding-global {
-  @apply md:px-8 px-5;
+/* Slides size to their content instead of the slider's width */
+.swiper-slide.slide-fit {
+  @apply w-auto;
 }
 
-.container {
-  @apply max-w-screen-xl m-auto;
+/* Slides stretch to the tallest slide's height */
+.swiper-slide.slide-stretch {
+  @apply h-auto;
 }
 
-.section {
-  @apply md:py-32 py-16;
+/* Dim, shrink and blur every slide except the active one */
+.slider-focus .swiper-slide {
+  @apply transition duration-700 ease-out;
 }
 
-.navbar-link {
-  @apply text-white/70 hover:text-white transition-colors;
+.slider-focus .swiper-slide:not(.swiper-slide-active) {
+  @apply scale-90 opacity-50 blur-sm;
 }
 
-.card {
-  @apply px-6 py-8 rounded-lg bg-dark-800 border border-white/10;
+/* Pagination dots. The ::before adds an invisible tap area about 2.75rem
+   tall that reaches halfway into the gap on each side. */
+.pagination-dot {
+  @apply relative h-1.5 w-5 cursor-pointer rounded-full bg-line-strong transition-all duration-300;
+  @apply before:absolute before:-inset-x-1.5 before:-inset-y-5;
+  @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-content;
 }
 
-.icon {
-  @apply size-10 p-2 text-white/80 bg-white/10 rounded;
-}
-
-input {
-  @apply px-3 py-2 bg-transparent border border-white/30 rounded-lg;
-}
-
-.swiper-pagination-bullet {
-  width: 20px !important;
-  height: 6px !important;
-  border-radius: 999px !important;
-  background-color: rgb(255 255 255 / 0.3) !important;
-  opacity: 1 !important;
-  transition: width 0.3s ease, background-color 0.3s ease !important;
-}
-
-.swiper-pagination-bullet-active {
-  width: 36px !important;
-  background-color: white !important;
+.pagination-dot.is-active {
+  @apply w-9 bg-content;
 }

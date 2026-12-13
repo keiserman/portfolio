@@ -24,14 +24,37 @@ export default {
         eyebrow: ["0.875rem", { lineHeight: "1.1", letterSpacing: "0.03em" }],
         // Body text
         "body-lg": [fluid(1.125, 1.25), { lineHeight: "1.5" }],
-        "body": [fluid(1, 1.125), { lineHeight: "1.5" }],
+        body: [fluid(1, 1.125), { lineHeight: "1.5" }],
         "body-sm": [fluid(0.875, 1), { lineHeight: "1.5" }],
       },
+      // Colours by role. Use these instead of raw colours or opacities.
       colors: {
-        dark: {
-          800: "#1a1a1a",
-          900: "#0d0d0d",
+        surface: {
+          DEFAULT: "#0d0d0d", // page background
+          raised: "#1a1a1a", // cards, alternate sections
+          overlay: "rgb(255 255 255 / 0.1)", // badges, icon tiles
         },
+        content: {
+          DEFAULT: "#ffffff", // headings, primary text
+          muted: "rgb(255 255 255 / 0.7)", // body copy
+          subtle: "rgb(255 255 255 / 0.5)", // step numbers, small print
+          inverse: "#0d0d0d", // text on light fills
+        },
+        line: {
+          DEFAULT: "rgb(255 255 255 / 0.1)", // card and section borders
+          strong: "rgb(255 255 255 / 0.3)", // buttons, dividers, inputs
+        },
+      },
+      height: {
+        thumbnail: fluid(8.75, 13.75), // hero project thumbnails
+      },
+      backgroundImage: {
+        // Darkens the middle of a section so text stays readable over a pattern
+        spotlight:
+          "radial-gradient(ellipse 50% 45% at center, rgb(13 13 13 / 0.9), transparent)",
+      },
+      maxWidth: {
+        container: "80rem",
       },
     },
   },

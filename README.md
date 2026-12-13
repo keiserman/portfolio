@@ -8,7 +8,7 @@ My portfolio site, for my work as a Webflow developer for agencies.
 
 - [Astro 5](https://astro.build/): static site generator
 - [Tailwind CSS 3](https://tailwindcss.com/): styling
-- [GSAP](https://gsap.com/) + [SplitType](https://github.com/lukePeavey/SplitType): scroll animations
+- [GSAP](https://gsap.com/): scroll animations
 - [Swiper](https://swiperjs.com/): sliders
 - [Alpine.js](https://alpinejs.dev/): pricing calculator
 - [astro-icon](https://www.astroicon.dev/) with [Lucide](https://lucide.dev/) icons
@@ -37,15 +37,53 @@ The dev server runs at http://localhost:4321. No environment variables are neede
 ```
 src/
   assets/projects/    Project cover images (optimized at build time)
-  components/         Shared UI (Navbar, Footer, Button, sliders…)
+  components/         Site-level pieces (Navbar, Footer, sliders, DotGrid)
     sections/         Page sections (hero, work, services, process…)
+    ui/               Design-system components (Section, Button, Card…)
   data/               Projects and testimonials
   layouts/            MainLayout (head, meta, nav, footer)
+  lib/slider.ts       Shared slider pagination settings
   pages/              Routes: / and /pricing
   styles/global.css   Global styles and font faces
 scripts/              Image generator for the favicon and OG image
 public/               Fonts, favicon, OG image, robots.txt
 ```
+
+## Design system
+
+Styles are built from tokens in `tailwind.config.mjs` and components in
+`src/components/ui/`. Prefer these over one-off classes: no arbitrary values
+(`[...]`), inline styles, `!` overrides or px values in CSS. If something new
+is needed, add a token or a component variant.
+
+**Tokens**
+
+- **Type:** `text-h1`–`text-h5`, `text-body-lg`, `text-body`, `text-body-sm`,
+  `text-eyebrow`. Sizes are fluid between 320px and 1440px viewports.
+  `h1`, `h2` and `h3` elements get their heading style automatically.
+- **Colour by role:** `surface` (page), `surface-raised` (cards, alternate
+  sections), `surface-overlay` (badges, icon tiles), `content`,
+  `content-muted` (body copy), `content-subtle`, `content-inverse` (text on
+  light fills), `line` and `line-strong` (borders).
+- **Spacing:** Tailwind's default rem scale. Stick to `2`, `3`, `4`, `6`, `8`,
+  `12` and `16` for gaps.
+
+**Components** (`src/components/ui/`)
+
+| Component       | Use                                                                                                   |
+| --------------- | ----------------------------------------------------------------------------------------------------- |
+| `Section`       | Every page section. `size="md" \| "lg"`, `surface="base" \| "raised"`, `bleed` for full-width content |
+| `Container`     | Page padding and max width                                                                            |
+| `SectionHeader` | Eyebrow, heading, intro and buttons at the top of a section                                           |
+| `Card`          | Bordered card. `surface="base"` when it sits on a raised section                                      |
+| `Button`        | Pill link button. `variant="primary" \| "secondary"`                                                  |
+| `IconButton`    | Round icon-only button (slider arrows)                                                                |
+| `IconBadge`     | Icon tile at the top of cards                                                                         |
+| `Badge`         | Small uppercase tag                                                                                   |
+
+Swiper sliders use the modifier classes in `src/styles/global.css`
+(`slider-bleed`, `slide-fit`, `slide-stretch`, `slider-focus`) and the shared
+`pagination()` helper in `src/lib/slider.ts`.
 
 ## Editing content
 

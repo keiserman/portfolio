@@ -1,61 +1,76 @@
 ---
-import Button from "../../components/Button.astro";
+import Button from "../ui/Button.astro";
+import Container from "../ui/Container.astro";
 import { Icon } from "astro-icon/components";
 import { Image } from "astro:assets";
 import { projects } from "../../data/projects";
 import "swiper/css";
 ---
 
-<section id="hero" class="bg-dark-900 text-white min-h-screen flex flex-col relative overflow-hidden">
-  <!-- Thumbnail slider -->
-  <div class="pt-28 pb-12 relative z-10">
-    <div class="swiper hero-swiper px-5 md:px-8">
+<section
+  id="hero"
+  class="relative flex min-h-screen flex-col overflow-hidden bg-surface text-content"
+>
+  <!-- Project thumbnail slider -->
+  <div class="relative pb-12 pt-28">
+    <div class="swiper slider-bleed hero-swiper px-5 md:px-8">
       <div class="swiper-wrapper items-end">
-        {projects.map((project, i) => (
-          <div class="swiper-slide !w-auto">
-            <div class={`thumbnail-item rounded-lg overflow-hidden ${i % 2 === 0 ? "even" : "odd"}`} style="height: clamp(140px, 14vw, 220px)">
-              <Image
-                src={project.image}
-                alt={project.title}
-                height={300}
-                quality={80}
-                loading="eager"
-                class="h-full w-auto object-cover pointer-events-none"
-                draggable="false"
-              />
+        {
+          projects.map((project, i) => (
+            <div class="swiper-slide slide-fit">
+              <div
+                class={`h-thumbnail origin-bottom overflow-hidden rounded-lg transition-transform duration-300 hover:scale-105 ${
+                  i % 2 === 0 ? "hover:rotate-2" : "hover:-rotate-2"
+                }`}
+              >
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  height={300}
+                  quality={80}
+                  loading="eager"
+                  class="pointer-events-none h-full w-auto object-cover"
+                  draggable="false"
+                />
+              </div>
             </div>
-          </div>
-        ))}
+          ))
+        }
       </div>
     </div>
-    <div class="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-dark-900 to-transparent pointer-events-none z-10"></div>
-    <div class="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-dark-900 to-transparent pointer-events-none z-10"></div>
+    <div
+      class="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-surface to-transparent"
+    >
+    </div>
+    <div
+      class="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-surface to-transparent"
+    >
+    </div>
   </div>
 
-  <!-- Content -->
+  <!-- Intro -->
   <div class="grow"></div>
-  <div class="padding-global pb-16 md:pb-24 relative z-10">
-    <div class="container flex flex-col gap-10">
-      <div class="flex flex-col gap-6 max-w-5xl">
-        <div class="flex items-center gap-3 w-fit bg-dark-800 border border-white/10 rounded-full px-3 py-1.5">
-          <span class="relative flex size-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-            <span class="relative inline-flex size-2 rounded-full bg-green-400"></span>
-          </span>
-          <span class="font-mono text-eyebrow uppercase text-white/80">Available for new projects</span>
-        </div>
-        <h1>Pixel-perfect Webflow development for agencies and brands.</h1>
-      </div>
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 border-t border-white/30 pt-8">
-        <p class="max-w-xl text-body-lg text-white/70">
-          I turn detailed designs into fast, responsive Webflow sites — for agencies that need a reliable development partner, and for businesses ready for a better website.
+  <div class="pb-16 md:pb-24">
+    <Container class="flex flex-col gap-12">
+      <h1 class="max-w-5xl">
+        Pixel-perfect Webflow development for agencies and brands.
+      </h1>
+      <div
+        class="flex flex-col justify-between gap-8 border-t border-line-strong pt-8 md:flex-row md:items-end"
+      >
+        <p class="max-w-xl text-body-lg text-content-muted">
+          I turn detailed designs into fast, responsive Webflow sites — for
+          agencies that need a reliable development partner, and for businesses
+          ready for a better website.
         </p>
-        <div class="flex gap-3 shrink-0">
-          <Button url="mailto:hello@keiserman.com" text="Start a project"><Icon name="lucide:arrow-right" class="size-4" /></Button>
+        <div class="flex shrink-0 gap-3">
+          <Button url="mailto:hello@keiserman.com" text="Start a project"
+            ><Icon name="lucide:arrow-right" class="size-4" /></Button
+          >
           <Button url="#work" text="View work" variant="secondary" />
         </div>
       </div>
-    </div>
+    </Container>
   </div>
 </section>
 
@@ -77,22 +92,3 @@ import "swiper/css";
     },
   });
 </script>
-
-<style>
-  .hero-swiper {
-    overflow: visible !important;
-  }
-
-  .thumbnail-item {
-    transition: transform 0.3s ease;
-    transform-origin: bottom center;
-  }
-
-  .thumbnail-item.even:hover {
-    transform: rotate(2deg) scale(1.04);
-  }
-
-  .thumbnail-item.odd:hover {
-    transform: rotate(-2deg) scale(1.04);
-  }
-</style>

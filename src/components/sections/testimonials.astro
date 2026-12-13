@@ -1,17 +1,15 @@
 ---
+import Section from "../ui/Section.astro";
+import SectionHeader from "../ui/SectionHeader.astro";
 import TestimonialSlider from "../TestimonialSlider.astro";
 ---
 
-<section id="testimonials" class="section bg-dark-900 text-white">
-  <div class="padding-global">
-    <div class="container flex flex-col gap-12">
-      <div class="flex flex-col gap-4">
-        <p class="eyebrow">Testimonials</p>
-        <h2>What clients say about working with me.</h2>
-      </div>
-      <div class="overflow-hidden">
-        <TestimonialSlider />
-      </div>
-    </div>
+<Section id="testimonials" class="flex flex-col gap-12 md:gap-16">
+  <SectionHeader
+    eyebrow="Testimonials"
+    title="What clients say about working with me."
+  />
+  <div class="overflow-hidden">
+    <TestimonialSlider />
   </div>
-</section>
+</Section>

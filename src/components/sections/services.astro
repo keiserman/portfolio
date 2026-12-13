@@ -1,5 +1,8 @@
 ---
-import { Icon } from "astro-icon/components";
+import Card from "../ui/Card.astro";
+import IconBadge from "../ui/IconBadge.astro";
+import Section from "../ui/Section.astro";
+import SectionHeader from "../ui/SectionHeader.astro";
 
 const services = [
   {
@@ -20,26 +23,22 @@ const services = [
 ];
 ---
 
-<section id="services" class="section bg-dark-900 text-white">
-  <div class="padding-global">
-    <div class="container">
-      <div class="flex flex-col gap-4 mb-12 md:mb-16">
-        <p class="eyebrow">Services</p>
-        <h2>What I can do</h2>
-      </div>
-      <div class="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-4" data-animate="fade">
-        {
-          services.map((service) => (
-            <div class="card flex flex-col">
-              <Icon name={service.icon} class="icon mb-10" />
-              <div class="flex flex-col gap-3">
-                <h3>{service.title}</h3>
-                <p class="text-white/70">{service.text}</p>
-              </div>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </div>
-</section>
+<Section id="services" class="flex flex-col gap-12 md:gap-16">
+  <SectionHeader eyebrow="Services" title="What I can do" />
+  <ul
+    class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
+    data-animate="fade"
+  >
+    {
+      services.map((service) => (
+        <Card as="li" class="flex flex-col gap-12">
+          <IconBadge name={service.icon} />
+          <div class="flex flex-col gap-3">
+            <h3>{service.title}</h3>
+            <p class="text-content-muted">{service.text}</p>
+          </div>
+        </Card>
+      ))
+    }
+  </ul>
+</Section>

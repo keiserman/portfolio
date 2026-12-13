@@ -1,4 +1,3 @@
 {
-  "plugins": ["prettier-plugin-astro"],
-  "astroIndentWidth": 2
+  "plugins": ["prettier-plugin-astro"]
 }

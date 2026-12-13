@@ -1,0 +1,26 @@
+---
+interface Props {
+  text: string;
+  url: string;
+  variant?: "primary" | "secondary";
+  [key: string]: unknown;
+}
+
+const { text, variant = "primary", url, ...rest } = Astro.props;
+
+const styles = {
+  primary:
+    "border-content bg-content text-content-inverse hover:border-content-muted hover:bg-content-muted",
+  secondary:
+    "border-line-strong text-content hover:border-content hover:bg-content hover:text-content-inverse",
+};
+---
+
+<a
+  href={url}
+  class={`inline-flex h-12 w-fit items-center gap-2 whitespace-nowrap rounded-full border px-6 text-body leading-none transition-colors duration-200 ${styles[variant]}`}
+  {...rest}
+>
+  {text}
+  <slot />
+</a>
