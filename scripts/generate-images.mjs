@@ -62,9 +62,7 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
   ${text("Kevin Eiserman", { font: sans, weight: 500, size: 28, x: 164, y: 122, fill: "#fff" })}
   ${text("Pixel-perfect Webflow development", { ...headline, x: 80, y: 300 })}
   ${text("for agencies and brands.", { ...headline, x: 80, y: 376 })}
-  <circle cx="86" cy="535" r="6" fill="#4ade80"/>
-  ${text("AVAILABLE FOR NEW PROJECTS", { ...label, x: 104, y: 542 })}
-  ${text("keiserman.com", { ...label, x: 1120, y: 542, anchor: "end", tracking: 0 })}
+  ${text("keiserman.com", { ...label, x: 80, y: 542, tracking: 0 })}
 </svg>`;
 await sharp(Buffer.from(og)).png().toFile(pub("og-image.png"));
 
