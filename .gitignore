@@ -4,7 +4,6 @@
 # build output
 /dist
 /.astro
-/.sanity
 /.vercel
 
 # env

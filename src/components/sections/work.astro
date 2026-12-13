@@ -3,9 +3,8 @@ import "swiper/css";
 import Button from "../../components/Button.astro";
 import Badge from "../Badge.astro";
 import SwiperNav from "../SwiperNav.astro";
-import { sanityClient, urlFor } from "../../lib/sanity";
-
-const projects = await sanityClient.fetch(`*[_type == "project"] | order(order asc) { title, slug, tag, description, image, link, "videoUrl": video.asset->url }`);
+import { Image } from "astro:assets";
+import { projects } from "../../data/projects";
 ---
 
 <section id="work" class="section bg-zinc-950 text-white">
@@ -20,13 +19,13 @@ const projects = await sanityClient.fetch(`*[_type == "project"] | order(order a
     <div class="swiper" id="project-swiper">
       <div class="swiper-wrapper">
         {
-          projects.map((project: any) => (
+          projects.map((project) => (
             <div class="swiper-slide">
               <div class="card grid md:grid-cols-5 grid-cols-1 gap-8 transition-all duration-400">
                 <div class="md:col-span-2 flex flex-col justify-between gap-10">
                   <div class="flex flex-col gap-6">
                     <div class="flex gap-2">
-                      {project.tag?.map((tag: string) => (
+                      {project.tags.map((tag) => (
                         <Badge>{tag}</Badge>
                       ))}
                     </div>
@@ -38,25 +37,13 @@ const projects = await sanityClient.fetch(`*[_type == "project"] | order(order a
                   <Button url={project.link} target="_blank" text="View site" variant="secondary" />
                 </div>
                 <div class="md:col-span-3">
-                  {project.videoUrl ? (
-                    <video
-                      class="w-full h-full object-cover aspect-video md:aspect-auto rounded"
-                      poster={urlFor(project.image).width(1200).auto("format").quality(80).url()}
-                      muted
-                      loop
-                      playsinline
-                      preload="none"
-                      data-lazy-video
-                    >
-                      <source data-src={project.videoUrl} type="video/mp4" />
-                    </video>
-                  ) : (
-                    <img
-                      src={urlFor(project.image).width(1200).auto("format").quality(80).url()}
-                      alt={project.title}
-                      class="w-full h-full object-cover aspect-video md:aspect-auto rounded"
-                    />
-                  )}
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    width={1200}
+                    quality={80}
+                    class="w-full h-full object-cover aspect-video md:aspect-auto rounded"
+                  />
                 </div>
               </div>
             </div>
@@ -79,27 +66,6 @@ const projects = await sanityClient.fetch(`*[_type == "project"] | order(order a
 <script>
   import Swiper from "swiper";
   import { Navigation, Pagination, Autoplay } from "swiper/modules";
-
-  function getActiveVideo(): HTMLVideoElement | null {
-    return document.querySelector(".swiper-slide-active [data-lazy-video]");
-  }
-
-  function loadVideo(video: HTMLVideoElement) {
-    const source = video.querySelector("source[data-src]");
-    if (source && !source.getAttribute("src")) {
-      source.setAttribute("src", source.getAttribute("data-src")!);
-      video.load();
-    }
-  }
-
-  function playActiveVideo() {
-    document.querySelectorAll<HTMLVideoElement>("[data-lazy-video]").forEach(v => v.pause());
-    const active = getActiveVideo();
-    if (active) {
-      loadVideo(active);
-      active.play().catch(() => {});
-    }
-  }
 
   new Swiper("#project-swiper", {
     modules: [Navigation, Pagination, Autoplay],
@@ -127,10 +93,6 @@ const projects = await sanityClient.fetch(`*[_type == "project"] | order(order a
         slidesPerView: 1.35,
         spaceBetween: 28,
       },
-    },
-    on: {
-      init: playActiveVideo,
-      slideChangeTransitionEnd: playActiveVideo,
     },
   });
 </script>

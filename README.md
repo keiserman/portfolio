@@ -8,7 +8,6 @@ My portfolio site, for my work as a Webflow developer for agencies.
 
 - [Astro 5](https://astro.build/): static site generator
 - [Tailwind CSS 3](https://tailwindcss.com/): styling
-- [Sanity](https://www.sanity.io/): headless CMS for projects and testimonials
 - [GSAP](https://gsap.com/) + [SplitType](https://github.com/lukePeavey/SplitType): scroll animations
 - [Swiper](https://swiperjs.com/): sliders
 - [Alpine.js](https://alpinejs.dev/): pricing calculator
@@ -19,58 +18,46 @@ My portfolio site, for my work as a Webflow developer for agencies.
 
 ```bash
 npm install
-cp .env.example .env   # then fill in your Sanity project ID
 npm run dev
 ```
 
-The dev server runs at http://localhost:4321.
-
-### Environment variables
-
-| Variable                   | Description                          |
-| -------------------------- | ------------------------------------ |
-| `PUBLIC_SANITY_PROJECT_ID` | Sanity project ID                    |
-| `PUBLIC_SANITY_DATASET`    | Sanity dataset (default: `production`) |
-
-The same variables need to be set in the Vercel project settings.
+The dev server runs at http://localhost:4321. No environment variables are needed.
 
 ## Scripts
 
-| Command           | Description                         |
-| ----------------- | ----------------------------------- |
-| `npm run dev`     | Start the local dev server          |
-| `npm run build`   | Build the site to `dist/`           |
-| `npm run preview` | Preview the production build        |
+| Command                   | Description                                         |
+| ------------------------- | --------------------------------------------------- |
+| `npm run dev`             | Start the local dev server                          |
+| `npm run build`           | Build the site to `dist/`                           |
+| `npm run preview`         | Preview the production build                        |
 | `npm run generate:images` | Regenerate the touch icon, PNG favicon and OG image |
 
 ## Project structure
 
 ```
 src/
+  assets/projects/    Project cover images (optimized at build time)
   components/         Shared UI (Navbar, Footer, Button, sliders…)
     sections/         Page sections (hero, work, services, process…)
+  data/               Projects and testimonials
   layouts/            MainLayout (head, meta, nav, footer)
-  lib/sanity.ts       Sanity client and image URL helper
   pages/              Routes: / and /pricing
   styles/global.css   Global styles and font faces
-sanity/schemas/       Sanity schemas (project, testimonial)
-scripts/              Sanity seed script and image generator
+scripts/              Image generator for the favicon and OG image
 public/               Fonts, favicon, OG image, robots.txt
 ```
 
-## Content (Sanity)
+## Editing content
 
-Projects and testimonials are managed in Sanity and fetched at build time.
-The schemas live in `sanity/schemas/`, and the Studio is configured in
-`sanity.config.ts`.
+Projects and testimonials live in `src/data/`.
 
-The seed script writes to the dataset and needs a write token:
+**Add a project:** put a 16:9 cover image (2880×1620 works well) in
+`src/assets/projects/`, import it at the top of `src/data/projects.ts`, and
+add an entry to the `projects` array. The array order is the display order in
+both the hero slider and the work section. Astro resizes and converts the
+images to WebP at build time.
 
-```bash
-SANITY_TOKEN=your-token node scripts/seed-testimonials.mjs
-```
-
-Never commit a token to the repo.
+**Add a testimonial:** add an entry to the array in `src/data/testimonials.ts`.
 
 ## Favicon, OG image and sitemap
 
@@ -84,6 +71,4 @@ URL in `astro.config.mjs`.
 
 ## Deployment
 
-Pushes to `main` deploy to production on Vercel. Content changes in Sanity
-show up on the site only after a rebuild, so trigger a redeploy (or set up a
-Sanity webhook to a Vercel deploy hook).
+Pushes to `main` deploy to production on Vercel.

@@ -2,15 +2,13 @@
 import "swiper/css";
 import SwiperNav from "./SwiperNav.astro";
 import { Icon } from "astro-icon/components";
-import { sanityClient } from "../lib/sanity";
-
-const testimonials = await sanityClient.fetch(`*[_type == "testimonial"] | order(order asc) { name, role, text }`);
+import { testimonials } from "../data/testimonials";
 ---
 
 <div class="swiper overflow-hidden" id="testimonial-swiper">
   <div class="swiper-wrapper">
     {
-      testimonials.map((testimonial: any) => (
+      testimonials.map((testimonial) => (
         <div class="swiper-slide !h-auto">
           <div class="card flex flex-col justify-between gap-8 h-full">
             <div class="flex flex-col gap-6">
